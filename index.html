@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List App</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="app__header">
+      <div class="brand">
+        <div class="logo">✔</div>
+        <h1>To-Do List</h1>
+      </div>
+      <div class="theme-dropdown">
+        <button id="theme-btn" class="theme-btn" aria-label="Change theme">🎨</button>
+        <ul id="theme-options" class="theme-options hidden">
+          <li data-theme="dark">🌙 Dark</li>
+          <li data-theme="light">☀ Light</li>
+          <li data-theme="sakura">🌸 Sakura</li>
+          <li data-theme="ocean">🌊 Ocean</li>
+          <li data-theme="forest">🌲 Forest</li>
+          <li data-theme="gradient">🌈 Gradient</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats" aria-label="Statistics">
+      <div class="stat">
+        <span class="stat__label">Total Tasks</span>
+        <span id="total-tasks" class="stat__value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Completed</span>
+        <span id="completed-tasks" class="stat__value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Pending</span>
+        <span id="pending-tasks" class="stat__value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Progress</span>
+        <span id="progress" class="stat__value">0%</span>
+      </div>
+      <div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progressbar-fill" class="progressbar__fill"></div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <form id="todo-form" class="card form" autocomplete="off" aria-label="Add todo">
+      <div class="form__group">
+        <input type="text" id="task-input" class="input" placeholder="Add a todo…" aria-label="Task name"/>
+      </div>
+      <div class="form__group">
+        <input type="date" id="date-input" class="input" aria-label="Due date"/>
+      </div>
+      <button type="submit" class="btn btn--primary" aria-label="Add task">＋</button>
+    </form>
+
+    <!-- Filter & Actions -->
+    <div class="toolbar">
+      <div class="toolbar__left">
+        <input type="text" id="search-input" class="input input--search" placeholder="Search tasks… (Ctrl+F)"/>
+        <select id="status-filter" class="input input--select" aria-label="Filter status">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="done">Completed</option>
+        </select>
+      </div>
+      <div class="toolbar__right">
+        <button id="delete-all" class="btn btn--danger" aria-label="Delete all tasks">Delete All</button>
+      </div>
+    </div>
+
+    <!-- List -->
+    <ul id="todo-list" class="list" aria-live="polite"></ul>
+
+    <footer class="footer">
+      <span>Made with ❤</span>
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

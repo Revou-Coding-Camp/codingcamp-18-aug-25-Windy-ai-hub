@@ -1,0 +1,249 @@
+/* ==== Base Variables (Default: Dark) ==== */
+:root {
+  --bg: #121212;
+  --panel: #1e1e1e;
+  --card: #2c2c2c;
+  --text: #f1f1f1;
+  --primary: #4dabf7;
+  --danger: #ff6b6b;
+  --shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* ==== Themes ==== */
+body.light {
+  --bg: #f9f9f9;
+  --panel: #ffffff;
+  --card: #f1f1f1;
+  --text: #222;
+  --primary: #1971c2;
+  --danger: #e03131;
+}
+
+body.sakura {
+  --bg: #fff0f6;
+  --panel: #ffe3ed;
+  --card: #ffd6e8;
+  --text: #5a2a3c;
+  --primary: #d6336c;
+  --danger: #a61e4d;
+}
+
+body.ocean {
+  --bg: #e0f7fa;
+  --panel: #b2ebf2;
+  --card: #80deea;
+  --text: #004d40;
+  --primary: #006064;
+  --danger: #c62828;
+}
+
+body.forest {
+  --bg: #e8f5e9;
+  --panel: #c8e6c9;
+  --card: #a5d6a7;
+  --text: #1b5e20;
+  --primary: #2e7d32;
+  --danger: #b71c1c;
+}
+
+body.gradient {
+  --bg: linear-gradient(135deg, #667eea, #764ba2);
+  --panel: rgba(255,255,255,0.2);
+  --card: rgba(255,255,255,0.25);
+  --text: #fff;
+  --primary: #ffd700;
+  --danger: #ff4b5c;
+}
+
+/* ==== Global Reset ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+.app {
+  width: 100%;
+  max-width: 700px;
+}
+
+/* ==== Header ==== */
+.app__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  font-size: 1.5rem;
+}
+h1 {
+  font-size: 1.4rem;
+}
+
+/* ==== Theme Button ==== */
+.theme-dropdown {
+  position: relative;
+}
+.theme-btn {
+  background: var(--card);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+.theme-btn:hover {
+  transform: scale(1.1);
+}
+.theme-options {
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background: var(--panel);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  list-style: none;
+  margin: 0;
+  padding: 5px 0;
+  width: 160px;
+  z-index: 100;
+}
+.theme-options li {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.2s;
+}
+.theme-options li:hover {
+  background: var(--card);
+}
+.hidden {
+  display: none;
+}
+
+/* ==== Stats ==== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.stat {
+  background: var(--card);
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat__label {
+  font-size: 0.8rem;
+  display: block;
+  margin-bottom: 5px;
+}
+.stat__value {
+  font-weight: bold;
+}
+.progressbar {
+  grid-column: 1 / -1;
+  background: var(--panel);
+  height: 8px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.progressbar__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+/* ==== Form ==== */
+.form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.input {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.btn--primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn--danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ==== Toolbar ==== */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.toolbar__left {
+  display: flex;
+  gap: 10px;
+}
+.input--search {
+  flex: 1;
+}
+.input--select {
+  padding: 8px;
+}
+
+/* ==== List ==== */
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.list li {
+  background: var(--card);
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.list li.done {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* ==== Footer ==== */
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
